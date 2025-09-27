@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ragib's IT Solution</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <!-- Animate On Scroll (AOS) CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <!-- Animate.css for animations -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <style>
+    :root {
+      --primary-color: #4b6cb7;
+      --secondary-color: #182848;
+      --accent-color: #ff7e5f;
+      --light-bg: #f8f9fa;
+      --dark-bg: #121212;
+      --light-text: #000;
+      --dark-text: #fff;
+    }
+
+    body {
+      scroll-behavior: smooth;
+      font-family: Arial, sans-serif;
+      transition: background 0.5s, color 0.5s;
+      background-color: var(--light-bg);
+      color: var(--light-text);
+    }
+
+    /* Dark Mode Styles */
+    body.dark-mode {
+      background-color: var(--dark-bg);
+      color: var(--dark-text);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      transition: background 0.5s;
+    }
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+    }
+    .navbar .nav-link:hover {
+      color: #ffd700 !important;
+    }
+
+    /* Dark mode navbar */
+    body.dark-mode .navbar {
+      background: linear-gradient(90deg, #333, #111);
+    }
+
+    /* Hero Section */
+    #home {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1557682224-5b8590cd9ec5?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: background 0.5s;
+    }
+    #home h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      animation: fadeInDown 1.5s;
+    }
+    #home p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      animation: fadeInUp 1.5s;
+    }
+    .clock {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-top: 10px;
+      color: #ffd700;
+    }
+    .btn-gradient {
+      background: linear-gradient(90deg, #ff7e5f, #feb47b);
+      color: #fff;
+      border: none;
+      transition: 0.3s;
+    }
+    .btn-gradient:hover {
+      opacity: 0.8;
+    }
+
+    /* Section */
+    .section {
+      padding: 60px 0;
+      transition: background 0.5s, color 0.5s;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: bold;
+      color: var(--primary-color);
+    }
+    body.dark-mode .section-title {
+      color: #ff7e5f;
+    }
+
+    /* Service Cards */
+    .service-card {
+      transition: transform 0.3s, box-shadow 0.3s, background 0.5s, color 0.5s;
+      border: none;
+      border-radius: 10px;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .service-icon {
+      font-size: 3rem;
+      color: var(--accent-color);
+      margin-bottom: 15px;
+    }
+    body.dark-mode .service-card {
+      background-color: #1e1e1e;
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--secondary-color);
+      color: #fff;
+      padding: 20px 0;
+      text-align: center;
+      transition: background 0.5s;
+    }
+    footer a {
+      color: #ffd700;
+      margin: 0 10px;
+      font-size: 1.2rem;
+    }
+
+    /* Toggle Button */
+    #toggleMode {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #ff7e5f, #feb47b);
+      color: #fff;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+    #toggleMode:hover {
+      opacity: 0.8;
+    }
+
+    /* Animation */
+    @keyframes fadeInDown {
+      0% {opacity: 0; transform: translateY(-50px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes fadeInUp {
+      0% {opacity: 0; transform: translateY(50px);}
+      100% {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Ragib's IT Solution</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+           <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- Hero Section -->
+  <!-- Hero Section -->
+<section id="home">
+  <h1 class="animate__animated animate__fadeInDown">Ragib's IT Solution</h1>
+  <p class="animate__animated animate__fadeInUp"><i>Your solution for Web & Graphics Design</i></p>
+  <div class="clock animate__animated animate__fadeInDown animate__delay-1s" id="clock"></div>
+
+  <!-- Motivational Speech -->
+  <div class="mt-4 text-center">
+    <h4 class="animate__animated animate__fadeInUp animate__delay-2s" style="font-weight: bold; color: #ffcc00;">
+      "Transforming <span class="text-primary">Ideas</span> into <span class="text-danger">Reality</span> through Code & Design!"
+    </h4>
+    <h5 class="animate__animated animate__fadeInUp animate__delay-3s" style="color: #ffffff;">
+      Passion. Innovation. Execution.
+    </h5>
+  </div>
+
+  <!-- Animated Icons (Laptop, Web Design, Development) -->
+  <div class="d-flex justify-content-center align-items-center mt-5 gap-4">
+    <i class="fas fa-laptop-code fa-3x animate__animated animate__bounce animate__infinite" style="color: #00d1b2;"></i>
+    <i class="fas fa-palette fa-3x animate__animated animate__tada animate__infinite" style="color: #ff6b6b;"></i>
+    <i class="fas fa-code fa-3x animate__animated animate__heartBeat animate__infinite" style="color: #feca57;"></i>
+  </div>
+
+  <!-- Buttons -->
+  <ul class="mt-4">
+    <li><a href="#services" class="btn btn-gradient mt-3">Our Services</a></li>
+    <li><a href="#courses" class="btn btn-gradient mt-3">Our Courses</a></li>
+  </ul>
+</section>
+
+
+  <!-- About Section -->
+  <section id="about" class="section" data-aos="fade-up">
+    <div class="container">
+      <h2 class="section-title"><u>About Us:</u></h2>
+      <div class="card p-4 shadow-sm">
+        <p><b>At Ragib's IT Solution, we blend creativity with technology to craft exceptional digital experiences. Our team specializes in web design, web development, and graphics design, helping businesses and brands build a strong online presence that not only looks great—but performs.
+
+We don’t just build websites—we build smart, scalable, and stunning digital platforms tailored to your unique goals. Whether you're a startup looking for your first website, or an established brand ready to elevate your visual identity, we’re here to bring your vision to life. <br> <br>
+
+     <b><u>🔹 What We Offer:</u></b>
+<ul>
+
+<li>Custom Web Design – Beautiful, responsive designs that engage and convert.</li>
+
+<li>Web Development – Clean, optimized code for fast, secure, and scalable websites.</li>
+
+<li>Graphic Design – Eye-catching visuals that communicate your brand’s message with clarity and impact.</li> <br>
+
+Driven by passion and powered by innovation, Ragibs IT Solution is your trusted partner in the digital world.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <!-- Services Section -->
+<section id="services" class="section bg-light">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-up"><u>Our Services:</u></h2>
+    <div class="row g-4">
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+        <div class="card service-card p-4 text-center shadow-sm">
+          <i class="fas fa-paint-brush service-icon"></i>
+          <h5><u>Web Design</u></h5>
+          <p>Beautiful and responsive website designs</p> <br>
+            <b>Frontend (Client-Side)</b>
+            <ul>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>jQuery</li>
+              <li>Bootstrap</li>
+              <li>React/Angular</li>
+            </ul>
+          
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+        <div class="card service-card p-4 text-center shadow-sm">
+          <i class="fas fa-code service-icon"></i>
+          <h5><u>Web Development</u></h5>
+          <p>Functional and interactive websites using</p> <br> <b>Backend (Server-Side)</b>
+            <ul>
+              <li>PHP</li>
+              <li>Python (Django, Flask)</li>
+              <li>Node.js</li>
+              <li>Databases: MySQL, MongoDB</li>
+            </ul>
+          
+        </div>
+      </div>
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="300">
+        <div class="card service-card p-4 text-center shadow-sm">
+          <i class="fas fa-image service-icon"></i>
+          <h5><u>Graphics Design</u></h5>
+          <p>Designing logos, banners, and graphics to make your brand stand out Using </p>
+            <ul>
+              <li>Adobe Photoshop</li>
+              <li>Adobe XD</li>
+              <li>Sketch</li>
+              <li>Figma</li>
+              <li>Blender</li>
+              <li>Canva</li>
+            </ul>
+         
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Service Section Animations */
+  .service-card {
+    border-radius: 15px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease, background 0.3s;
+  }
+  .service-card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg,#4b6cb7,#182848);
+    color: #fff;
+  }
+  .service-card:hover .service-icon {
+    animation: icon-bounce 1s infinite;
+    color: #ffd700;
+  }
+  @keyframes icon-bounce {
+    0%,100%{transform: translateY(0);}
+    50%{transform: translateY(-10px);}
+  }
+</style>
+<!-- Course Section -->
+<section id="courses" class="section bg-light" data-aos="fade-up">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-down"><u>Our Courses:</u></h2>
+    <div class="row g-4">
+      <!-- Course Card Example -->
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="card p-4 shadow-sm course-card">
+          <h5 class="mb-3"><u>Web Development Bootcamp</u></h5>
+          <p><b>Start Date:</b> 10th October 2025</p>
+          <p><b>Registration Open:</b> 1st October 2025</p>
+          <p><b>Registration Close:</b> 8th October 2025</p>
+          <p><b>Course Fee:</b> 12,000 BDT</p>
+          <p>Learn HTML, CSS, JavaScript, Bootstrap, React, and Backend Development in this 6-week intensive bootcamp.</p>
+          <a href="#Register Now" class="btn btn-gradient mt-2">Register Now</a>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+        <div class="card p-4 shadow-sm course-card">
+          <h5 class="mb-3"><u>Graphics Design Masterclass</u></h5>
+          <p><b>Start Date:</b> 15th October 2025</p>
+          <p><b>Registration Open:</b> 5th October 2025</p>
+          <p><b>Registration Close:</b> 12th October 2025</p>
+          <p><b>Course Fee:</b> 8,000 BDT</p>
+          <p>Master Adobe Photoshop, Illustrator, Figma & Canva to create stunning graphics and brand designs.</p>
+          <a href="#Register Now" class="btn btn-gradient mt-2">Register Now</a>
+        </div>
+      </div>
+
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+        <div class="card p-4 shadow-sm course-card">
+          <h5 class="mb-3"><u>Fullstack Web Developer</u></h5>
+          <p><b>Start Date:</b> 20th October 2025</p>
+          <p><b>Registration Open:</b> 10th October 2025</p>
+          <p><b>Registration Close:</b> 18th October 2025</p>
+          <p><b>Course Fee:</b> 18,000 BDT</p>
+          <p>Complete fullstack course including Frontend, Backend, Database, and deployment projects.</p>
+          <a href="#Register Now" class="btn btn-gradient mt-2">Register Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Course Section */
+  .course-card {
+    border-radius: 15px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease, background 0.3s;
+    background: #fff;
+  }
+  .course-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    background: linear-gradient(135deg,#4b6cb7,#182848);
+    color: #fff;
+  }
+  .course-card:hover a.btn-gradient {
+    opacity: 0.9;
+  }
+  body.dark-mode .course-card {
+    background-color: #1e1e1e;
+    color: #fff;
+  }
+</style>
+
+
+<!-- Register Now Button Section -->
+<section class="section text-center" data-aos="zoom-in">
+  <div class="container">
+    <a href="https://forms.gle/KdqtgzbH9U96KD4r8" class="Register Now" style="font-size: 1.8rem; padding: 15px 40px; border-radius: 50px;">
+      <i class="fas fa-user-edit me-2"></i> Register Now
+    </a>
+  </div>
+</section>
+
+
+
+
+
+  <!-- Contact Section -->
+<section id="contact" class="section" data-aos="fade-up">
+  <div class="container">
+    <h2 class="section-title" data-aos="fade-down"><u>Contact Us:</u></h2>
+    <div class="row g-4">
+      <!-- Phone 1 -->
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="100">
+        <div class="card p-4 shadow-sm text-center contact-card" style="background: linear-gradient(135deg,#ff9a9e,#fad0c4);">
+          <i class="fas fa-phone-alt fa-2x mb-2"></i>
+          <h5>Call Us:</h5>
+          <p>01755725752</p>
+        </div>
+      </div>
+      <!-- Phone 2 -->
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="200">
+        <div class="card p-4 shadow-sm text-center contact-card" style="background: linear-gradient(135deg,#a18cd1,#fbc2eb);">
+          <i class="fas fa-phone fa-2x mb-2"></i>
+          <h5>Call Us:</h5>
+          <p>01778210000</p>
+        </div>
+      </div>
+      <!-- Email -->
+      <div class="col-md-4" data-aos="flip-left" data-aos-delay="300">
+        <div class="card p-4 shadow-sm text-center contact-card" style="background: linear-gradient(135deg,#43e97b,#38f9d7);">
+          <i class="fas fa-envelope fa-2x mb-2"></i>
+          <h5>Email:</h5>
+          <p>ragibabrar274@gmail.com</p>
+        </div>
+      </div>
+    </div>
+    <!-- Social Links -->
+    <div class="text-center mt-4" data-aos="zoom-in">
+      <a href="#" class="btn btn-primary m-1"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="btn btn-info m-1"><i class="fab fa-twitter"></i></a>
+      <a href="#" class="btn btn-danger m-1"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Contact Section Animation & Colors */
+  .contact-card {
+    border-radius: 15px;
+    color: #fff;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .contact-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+  }
+  .contact-card i {
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0);}
+    50% { transform: translateY(-10px);}
+  }
+  /* Responsive adjustments */
+  @media(max-width:768px){
+    .contact-card {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Ragib's IT Solution. All Rights Reserved.<br> <small>This Website Still Under Maintanance !</small></p>
+  </footer>
+
+  <!-- Dark Mode Toggle Button -->
+  <button id="toggleMode" title="Toggle Dark/Light Mode"><i class="fas fa-adjust"></i></button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  <!-- AOS JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <!-- Scripts -->
+
+  <script>
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  window.onscroll = () => {
+    let current = "";
+    sections.forEach((section) => {
+      const sectionTop = section.offsetTop - 60;
+      if (scrollY >= sectionTop) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach((link) => {
+      link.classList.remove("active");
+      if (link.getAttribute("href").includes(current)) {
+        link.classList.add("active");
+      }
+    });
+  };
+</script>
+// Courses Data
+<script>
+  const courses = [
+  {
+    name: "Web Development Bootcamp",
+    startDate: "2025-10-10",
+    regOpen: "2025-10-01",
+    regClose: "2025-10-08",
+    fee: "12,000 BDT",
+    description: "Learn HTML, CSS, JavaScript, Bootstrap, React, and Backend Development in this 6-week intensive bootcamp."
+  },
+  {
+    name: "Graphics Design Masterclass",
+    startDate: "2025-10-15",
+    regOpen: "2025-10-05",
+    regClose: "2025-10-12",
+    fee: "8,000 BDT",
+    description: "Master Adobe Photoshop, Illustrator, Figma & Canva to create stunning graphics and brand designs."
+  },
+  {
+    name: "Fullstack Web Developer",
+    startDate: "2025-10-20",
+    regOpen: "2025-10-10",
+    regClose: "2025-10-18",
+    fee: "18,000 BDT",
+    description: "Complete fullstack course including Frontend, Backend, Database, and deployment projects."
+  }
+];
+
+// Function to calculate countdown
+function getCountdown(endDate) {
+  const now = new Date();
+  const end = new Date(endDate);
+  const diff = end - now;
+  if(diff <= 0) return "Registration Closed";
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+  return ${days}d ${hours}h ${minutes}m ${seconds}s;
+}
+
+// Function to render courses
+function renderCourses() {
+  const container = document.getElementById("courseContainer");
+  container.innerHTML = "";
+  courses.forEach((course, index) => {
+    const courseCard = document.createElement("div");
+    courseCard.className = "col-md-4";
+    courseCard.dataset.aos = "fade-up";
+    courseCard.dataset.aosDelay = ${(index+1)*100};
+    courseCard.innerHTML = `
+      <div class="card p-4 shadow-sm course-card">
+        <h5 class="mb-3">${course.name}</h5>
+        <p><b>Start Date:</b> ${course.startDate}</p>
+        <p><b>Registration Open:</b> ${course.regOpen}</p>
+        <p><b>Registration Close:</b> ${course.regClose}</p>
+        <p><b>Course Fee:</b> ${course.fee}</p>
+        <p>${course.description}</p>
+        <p class="countdown" id="countdown-${index}"></p>
+        <a href="#contact" class="btn btn-gradient mt-2">Register Now</a>
+      </div>
+    `;
+    container.appendChild(courseCard);
+  });
+}
+
+// Update countdown every second
+function updateCountdowns() {
+  courses.forEach((course, index) => {
+    const countdownEl = document.getElementById(countdown-${index});
+    if(countdownEl) {
+      countdownEl.textContent = "Registration ends in: " + getCountdown(course.regClose);
+    }
+  });
+}
+
+// Initialize
+renderCourses();
+setInterval(updateCountdowns, 1000);
+updateCountdowns();</script>
+
+  <script>
+    // Real-time Clock
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = hours + ':' + minutes + ':' + seconds;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Initialize AOS
+    AOS.init({ duration: 1000, once: true });
+
+    // Dark Mode Toggle
+    const toggleBtn = document.getElementById('toggleMode');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+    });
+  </script>
+
+</body>
+</html>
